@@ -13,3 +13,14 @@ for i in range(len(nums)):
             print(result)
             break
 '''
+'''
+#Задача №2 easy "Contains Duplicate"
+a = False
+massive = [1, 4, 3, 4]
+for i in range(len(massive)):
+    for j in range(i+1, len(massive)):
+        if massive[i] == massive[j]:
+            a = True
+print(a)
+'''
+#Задаса №3 Valid Parentheses
