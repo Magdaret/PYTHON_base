@@ -12,6 +12,7 @@ Stack(стек) -- это одна из фундаментальных
 3. Top -- Просмтор вершины
 4. isEmpty -- Проверить пуст ли стек
 '''
+'''
 # Пример
 stack = []
 stack.append(10) # Push (положили 10)
@@ -24,3 +25,50 @@ element = stack.pop() # Pop (забрали 20, в стеке осталось �
 print(element)
 top = stack[-1] # Top (посмотрели вершину)
 print(top)
+'''
+'''
+s = input()
+stack = []
+pairs = {')':'(', ']':'[', '}':'{'}
+
+for i in s:
+    if i not in pairs:
+        stack.append(i)
+    elif not stack or stack.pop() != pairs[i]:
+        print(False)
+        break
+else:
+    print(not stack)
+
+'''
+
+
+
+
+'''
+АЛГОРИТМ ДЕЙСТВИЙ:
+1. Идём по строке направо
+2. Открывающую скобку кладём в стек
+3. При закрывающей достаём последнюю скобку и проверям пару в pairs,
+если аргумента нет среди ключей словоря pairs, то скобка открвающая. 
+4. Если пары нет или она не совпала -- False
+5. Если дошли до конца и стек пуст -- True
+'''
+
+a = input()
+stack = []
+pairs = {')':'(', ']':'[', '}':'{'}
+
+for i in a:
+    if a not in pairs:
+        stack.append(a)
+    else:
+        if len(stack) == 0:
+            print(False)
+            break
+        if stack[-1] != pairs[i]:
+            print(False)
+            break
+        del stack[-1]
+else:
+    print(len(stack) == 0)
