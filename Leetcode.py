@@ -1,5 +1,5 @@
-'''
 #Задача №1 easy "Two Sum"
+'''
 nums = [2,11,7,15]
 target = 11
 result = []
@@ -13,8 +13,9 @@ for i in range(len(nums)):
             print(result)
             break
 '''
-'''
+
 #Задача №2 easy "Contains Duplicate"
+'''
 a = False
 massive = [1, 4, 3, 4]
 for i in range(len(massive)):
@@ -35,15 +36,47 @@ print(a)
 5. Если дошли до конца и стек пуст -- True
 '''
 
-s = input()
+'''
+a = input()
 stack = []
 pairs = {')':'(', ']':'[', '}':'{'}
 
-for i in s:
-    if (i not in pairs):
-        stack.append(i)
-    elif not stack or stack.pop() != pairs[i]:
-        print(False)
-        break
+for i in a:
+    if a not in pairs:
+        stack.append(a)
     else:
-        print(not stack)
+        if len(stack) == 0:
+            print(False)
+            break
+        if stack[-1] != pairs[i]:
+            print(False)
+            break
+        del stack[-1]
+else:
+    print(len(stack) == 0)
+'''
+
+
+#Задача №4 Remove All Adjacent Duplicates in String
+'''
+a = input()
+stack = []
+
+for i in a:
+    if len(stack) != 0 and stack[-1] == i:
+        del(stack[-1])
+    else:
+        stack.append(i)
+print(stack)
+'''
+
+#Задача №5 Backspace
+a = input()
+stack = []
+
+for i in a: 
+    if len(stack) != 0 and i == '#':
+        del stack[-1]
+    else:
+        stack.append(i)
+print(stack)
